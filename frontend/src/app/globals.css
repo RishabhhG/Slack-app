@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Palette — warm cream + ink */
+  --cream:       #F5F0E8;
+  --cream-dark:  #EDE8DE;
+  --cream-darker:#E3DDD2;
+  --ink:         #1A1714;
+  --ink-soft:    #4A4540;
+  --ink-muted:   #8A837A;
+  --ink-faint:   #BAB4AC;
+
+  /* Accents */
+  --vermillion:  #E84332;
+  --vermillion-bg: #FDF0EF;
+  --gold:        #C9860A;
+  --gold-bg:     #FDF6E7;
+  --jade:        #1A7A4A;
+  --jade-bg:     #EBF7F1;
+  --cobalt:      #1B4FD8;
+  --cobalt-bg:   #EEF2FD;
+  --rose:        #C0345C;
+  --rose-bg:     #FCEEF3;
+  --slate:       #3B6080;
+  --slate-bg:    #EEF4F8;
+
+  /* Source colors */
+  --slack-accent:  #E84332;
+  --gmail-accent:  #C9860A;
+  --direct-accent: #7C4DCC;
+  --dm-accent:     #1B7FA8;
+
+  /* UI */
+  --border:      rgba(26,23,20,0.10);
+  --border-med:  rgba(26,23,20,0.16);
+  --shadow-sm:   0 1px 3px rgba(26,23,20,0.08), 0 1px 2px rgba(26,23,20,0.04);
+  --shadow-md:   0 4px 16px rgba(26,23,20,0.10), 0 1px 4px rgba(26,23,20,0.06);
+  --shadow-lg:   0 12px 40px rgba(26,23,20,0.14), 0 4px 12px rgba(26,23,20,0.08);
+
+  --font-serif:  'DM Serif Display', Georgia, serif;
+  --font-sans:   'Instrument Sans', system-ui, sans-serif;
+  --font-mono:   'DM Mono', 'Fira Code', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  height: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--ink-faint); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.85); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.3s ease forwards;
+}
+.animate-slide-in {
+  animation: slideIn 0.25s ease forwards;
+}
